@@ -1,0 +1,1 @@
+"""Kütüphane Yönetim Aracı paketi."""
