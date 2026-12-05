@@ -4,6 +4,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from .arayuz import arayuzu_baslat
 from .menu import menu_dongusu
 from .rapor import UyeBulunamadi, gecikenler, json_yaz, metin_raporu, uye_cezasi
 from .veri import VARSAYILAN_KLASOR, VeriHatasi, kutuphane_yukle
@@ -27,6 +28,7 @@ def argumanlari_ayristir(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument(
         "--veri", type=Path, default=VARSAYILAN_KLASOR, help="CSV klasörü"
     )
+    ap.add_argument("--gui", action="store_true", help="pencere arayüzünü aç")
     return ap.parse_args(argv)
 
 
@@ -47,7 +49,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.json:
             json_yaz(kutuphane, args.bugun, args.json)
             print(f"Rapor yazıldı: {args.json}")
-        if not (args.gecikenler or args.ceza or args.json):
+        if args.gui:
+            arayuzu_baslat(kutuphane, args.bugun)
+        elif not (args.gecikenler or args.ceza or args.json):
             menu_dongusu(kutuphane, args.bugun)
     except (VeriHatasi, UyeBulunamadi) as hata:
         print(f"Hata: {hata}", file=sys.stderr)
